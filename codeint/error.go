@@ -37,8 +37,12 @@ type Error struct {
 	Reason  string `json:",omitzero"`
 	Message string `json:",omitzero"`
 
-	Err    error `json:"-"`
-	Status int   `json:"-"`
+	Err error `json:"-"`
+
+	// Status overrides the HTTP response status without changing Code.
+	// When Status is zero, [Error.StatusCode] uses Code if it is in [100, 599],
+	// or 500 otherwise. JSON encoding and decoding ignore Status.
+	Status int `json:"-"`
 }
 
 // NewError returns a new [Error] with the code.
